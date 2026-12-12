@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<!-- Google アナリティクス（GA4）測定ID: G-525F5RWYRQ（ハロウィン2026と同じ） -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-525F5RWYRQ"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());gtag('config','G-525F5RWYRQ');
+</script>
+<title>おせちの具材をさがせ！お正月館内ラリー｜アクアイグニス仙台</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kiwi+Maru:wght@500&family=Zen+Maru+Gothic:wght@500;700&display=swap">
+<style>
+:root{
+  --paper:#fbf6ec;
+  --card:#fff8ea;
+  --ink:#4a3a2e;
+  --ink-2:#6b5848;
+  --line:#e6d7bd;
+  --red:#b0472f;
+  --red-deep:#8a3420;
+  --red-soft:#fdeee0;
+  --gold:#d6a640;
+  --display:"Kiwi Maru","Hiragino Maru Gothic ProN",serif;
+  --body:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{
+  background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.7;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  -webkit-text-size-adjust:100%;
+}
+.jp{word-break:keep-all;word-break:auto-phrase;line-break:strict;overflow-wrap:anywhere}
+main{max-width:440px;margin:0 auto;padding-block:20px 120px;display:flex;flex-direction:column;gap:20px}
+
+header{text-align:center;display:flex;flex-direction:column;gap:4px}
+.eyebrow{font-size:12px;letter-spacing:.3em;color:var(--ink-2)}
+h1{margin:0;font-family:var(--display);font-weight:500;font-size:clamp(22px,6.4vw,28px);line-height:1.4;color:var(--red-deep)}
+h1 span{display:inline-block}
+.dates{font-size:14px;color:var(--ink-2)}
+
+/* 重箱ステージ */
+.scene{background:var(--card);border-radius:24px;padding:16px 16px 20px;display:flex;flex-direction:column;gap:8px}
+.guide{display:flex;align-items:flex-end;gap:8px}
+.guide img{width:84px;height:84px;flex:none}
+.bubble{position:relative;flex:1;background:#fff;border:2px solid var(--line);border-radius:18px;padding:10px 14px;font-weight:700;font-size:17px;line-height:1.5;margin-bottom:18px}
+.bubble::before{content:"";position:absolute;left:-10px;bottom:14px;border:8px solid transparent;border-right-color:var(--line);border-left:0}
+.bubble::after{content:"";position:absolute;left:-7px;bottom:15px;border:7px solid transparent;border-right-color:#fff;border-left:0}
+.bubble.done{color:var(--red)}
+.stage{position:relative;width:min(100%,340px);margin:0 auto;aspect-ratio:460/469}
+.stage .box{position:absolute;inset:0;width:100%;height:100%}
+.stage .front{position:absolute;left:0;right:0;bottom:0;height:43.5%;background:url(images/jubako.png) center bottom/100% auto no-repeat;pointer-events:none}
+.slot{position:absolute;aspect-ratio:1/1}
+.slot img{width:100%;height:100%;display:block}
+.slot.hide img{filter:brightness(0);opacity:.5}
+.slot .q{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;background:#fff;border:2px solid var(--gold);color:var(--red);font-family:var(--display);font-size:16px;line-height:24px;text-align:center}
+.slot.now img{animation:pop .6s ease-out}
+@keyframes pop{0%{transform:translateY(30%) scale(.6);opacity:0}70%{transform:translateY(-6%) scale(1.06);opacity:1}100%{transform:none}}
+
+/* 見つけたメッセージ */
+.found-msg{text-align:center;display:flex;flex-direction:column;gap:4px}
+.found-msg .who{font-family:var(--display);font-size:clamp(21px,6vw,25px);color:var(--red-deep);margin:0;line-height:1.4}
+.found-msg p{margin:0;color:var(--ink-2)}
+
+/* 進み具合 */
+.progress{display:flex;flex-direction:column;gap:10px}
+.count{text-align:center;font-family:var(--display);font-size:17px}
+.count b{font-size:26px;color:var(--red);font-weight:500;padding-inline:2px}
+.faces{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.face{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--ink-2);text-align:center;line-height:1.3}
+.face img{width:100%;max-width:64px;aspect-ratio:1/1}
+.face.hide img{filter:brightness(0);opacity:.35}
+.face.got{color:var(--red-deep);font-weight:700}
+
+/* 景品 */
+.prize{background:#fff;border:2px solid var(--line);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.prize h2{margin:0;font-family:var(--display);font-weight:500;font-size:19px;text-align:center}
+.tier{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;background:var(--paper)}
+.tier .n{flex:none;width:52px;height:52px;border-radius:50%;background:#fff;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:15px;line-height:1.1;text-align:center}
+.tier .t{flex:1;min-width:0;line-height:1.5}
+.tier .t b{display:block;font-size:17px}
+.tier .t small{font-size:14px;color:var(--ink-2)}
+.tier.ready{background:var(--red-soft)}
+.tier.ready .n{border-color:var(--red);color:var(--red)}
+.tier.used{opacity:.7}
+.tier.used .n{background:var(--line)}
+.btn{font:inherit;font-weight:700;font-size:18px;min-height:52px;border-radius:999px;border:0;background:var(--red);color:#fff;cursor:pointer;padding:10px 20px}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn.sub{background:#fff;color:var(--ink);border:2px solid var(--line)}
+.where{margin:0;font-size:14px;color:var(--ink-2);text-align:center}
+
+/* ヒント */
+.hints{border-top:2px dashed var(--line);padding-top:14px;display:flex;flex-direction:column;gap:6px}
+.hints h2{margin:0;font-family:var(--display);font-weight:500;font-size:17px;text-align:center}
+.hints ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.hints li{display:flex;align-items:center;gap:10px;font-size:15px}
+.hints li img{width:36px;height:36px;flex:none;filter:brightness(0);opacity:.35}
+
+/* アンケート */
+.ask{display:flex;flex-direction:column;gap:10px;text-align:center}
+.ask .q{margin:0;font-size:15px;color:var(--ink-2)}
+.chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.chips button{font:inherit;font-size:15px;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:14px;min-height:48px;padding:8px;cursor:pointer}
+.chips button:focus-visible{outline:3px solid var(--gold)}
+.thanks{margin:0;color:var(--red)}
+
+.foot{font-size:11px;color:var(--ink-2);text-align:center;line-height:1.6}
+
+/* ポップアップ（完成・スタッフ確認） */
+.pop{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(74,58,46,.55)}
+.pop-card{width:min(100%,400px);max-height:100%;overflow:auto;background:var(--paper);border-radius:24px;padding:24px 20px;text-align:center;display:flex;flex-direction:column;gap:12px;animation:rise .4s ease-out}
+@keyframes rise{from{transform:scale(.9);opacity:0}to{transform:none;opacity:1}}
+.pop-card h2{margin:0;font-family:var(--display);font-weight:500;font-size:24px;color:var(--red-deep);line-height:1.4}
+.pop-card p{margin:0}
+.pop-card .row{display:flex;gap:8px}
+.pop-card .row .btn{flex:1}
+.staff-label{font-size:13px;letter-spacing:.2em;color:var(--ink-2)}
+.hand{background:#fff;border:2px solid var(--red);border-radius:16px;padding:12px;font-size:20px;font-weight:700;color:var(--red-deep);line-height:1.6}
+.pin{font:inherit;font-size:28px;letter-spacing:.5em;text-align:center;width:100%;min-height:56px;border:2px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);padding:6px 0 6px .5em}
+.pin:focus{outline:3px solid var(--gold);border-color:var(--gold)}
+.err{color:#a11d1d;font-weight:700;min-height:1.7em}
+.stamp{font-size:15px;color:var(--ink-2)}
+
+/* 試作用バー（本番では出ない） */
+.demo{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(74,58,46,.94);color:#fff;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;gap:6px;justify-content:center;font-size:12px}
+.demo button{font:inherit;color:var(--ink);background:#fff;border:0;border-radius:8px;padding:6px 10px;cursor:pointer}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="eyebrow">AQUA IGNIS SENDAI ・ お正月</div>
+    <h1 class="jp"><span>おせちの具材をさがせ！</span><span>お正月館内ラリー</span></h1>
+    <div class="dates">2027年 1月2日（土）・3日（日）</div>
+  </header>
+
+  <section class="scene" aria-label="じゅうばこ">
+    <div class="guide">
+      <img src="images/mee.png" alt="ひつじのめえちゃん">
+      <p class="bubble jp" id="bubble" aria-live="polite"></p>
+    </div>
+    <div class="stage" id="stage">
+      <img class="box" src="images/jubako.png" alt="ふたの あいた あかい じゅうばこ">
+      <div id="slots"></div>
+      <div class="front" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section class="found-msg" id="foundMsg" hidden aria-live="polite">
+    <p class="who jp" id="who"></p>
+    <p class="jp" id="luck"></p>
+  </section>
+
+  <section class="progress">
+    <div class="count" id="count"></div>
+    <div class="faces" id="faces"></div>
+  </section>
+
+  <section class="prize" aria-labelledby="prizeTitle">
+    <h2 id="prizeTitle">プレゼント</h2>
+    <div class="tier" id="tier3"></div>
+    <div class="tier" id="tier5"></div>
+    <button type="button" class="btn" id="openStaff" hidden>ひきかえる</button>
+    <p class="where jp">rebornハウスの フードまどぐちで<br>この がめんを スタッフに みせてね。<br>なくなりしだい おわりです。</p>
+  </section>
+
+  <section class="hints" id="hints" hidden>
+    <h2>まだ かくれている なかま</h2>
+    <ul id="hintList"></ul>
+  </section>
+
+  <section class="ask" id="ask" hidden>
+    <p class="q">ひとつだけ おしえてね。<br>この ラリーのこと、なにで しった？</p>
+    <div class="chips" id="chips"></div>
+  </section>
+
+  <div class="foot">さんかは 2日間で 1人 1かい です。<br>QRコードは おなじ スマホ・おなじ ブラウザで よみとってね。</div>
+  <div class="foot" style="font-size:10px;opacity:.75">このページはアクセス解析（Google アナリティクス）を使用しています。</div>
+</main>
+
+<!-- 5人そろった -->
+<div class="pop" id="donePop" hidden role="dialog" aria-modal="true" aria-labelledby="doneTitle">
+  <div class="pop-card">
+    <img src="images/mee.png" alt="" style="width:120px;height:120px;margin:0 auto">
+    <h2 id="doneTitle" class="jp">おせちが できたね！<br>みんな ありがとう！</h2>
+    <p class="jp">rebornハウスの フードまどぐちで<br>プレゼントを うけとってね。</p>
+    <button type="button" class="btn" id="doneClose">とじる</button>
+  </div>
+</div>
+
+<!-- スタッフ確認 -->
+<div class="pop" id="staffPop" hidden role="dialog" aria-modal="true" aria-labelledby="staffTitle">
+  <div class="pop-card">
+    <div class="staff-label">スタッフ確認</div>
+    <h2 id="staffTitle">お渡しするもの</h2>
+    <div class="hand" id="hand"></div>
+    <label for="pin" style="font-size:15px">スタッフ番号（4けた）</label>
+    <input class="pin" id="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off">
+    <div class="err" id="pinErr" role="alert"></div>
+    <div class="row">
+      <button type="button" class="btn sub" id="staffCancel">もどる</button>
+      <button type="button" class="btn" id="staffOk">引換完了</button>
+    </div>
+  </div>
+</div>
+
+<div class="demo" id="demo">
+  <span>試作プレビュー</span>
+  <button type="button" data-demo="ebi">えび</button>
+  <button type="button" data-demo="kama">かまぼこ</button>
+  <button type="button" data-demo="kobu">こぶまき</button>
+  <button type="button" data-demo="kuro">くろまめ</button>
+  <button type="button" data-demo="kuri">くりきんとん</button>
+  <button type="button" id="demoReset">リセット</button>
+</div>
+
+<script>
+/* ===== 設定 ===== */
+const DEMO = false;                // 試作ボタンを出すときは true にする
+const EVENT_ID = 'osechi2027';
+const PIN_HASH = '3809cd7c';       // スタッフ番号のチェック値（番号そのものはページに書かない）
+/* QRコードのURLは  https://（公開URL）/#コード  の形。コードは推測されにくい文字列にしてある */
+const CHARAS = [
+  { id:'ebi',  code:'k7m2', name:'えびじい',           img:'images/ebi.png',  place:'神社',
+    luck:'こしが まがるまで<br>ながいき できますように。', hint:'ながいきを おねがいする ばしょ',
+    pos:{l:14.13,t:29.85,w:30.43} },
+  { id:'kama', code:'p4r8', name:'かまぼこねえさん',   img:'images/kama.png', place:'屋上',
+    luck:'あかと しろは<br>はつひのでの いろ。', hint:'おひさまに いちばん ちかい ところ',
+    pos:{l:40.22,t:29.85,w:30.43} },
+  { id:'kobu', code:'t9x5', name:'こぶまきくん',       img:'images/kobu.png', place:'リボーンハウス抽選会',
+    luck:'「よろこぶ」の こぶまき。<br>いいこと たくさん ありますように。', hint:'みんなが よろこぶ くじびきの ちかく',
+    pos:{l:66.30,t:29.85,w:30.43} },
+  { id:'kuro', code:'h3n6', name:'くろまめちゃん',     img:'images/kuro.png', place:'藤棚',
+    luck:'まめに げんきに<br>すごせますように。', hint:'まめの なかまの おはなの した',
+    pos:{l:26.09,t:39.45,w:28.26} },
+  { id:'kuri', code:'w5c1', name:'くりきんとんぼうや', img:'images/kuri.png', place:'バスロータリー',
+    luck:'きんいろの くりきんとん。<br>たからものが ふえますように。', hint:'バスを まつ ところの ポスター',
+    pos:{l:56.52,t:39.45,w:28.26} }
+];
+const SOURCES = ['ポスターを みた','ホームページ・SNS','スタッフに きいた','ぐうぜん みつけた'];
+
+/* ===== 計測（ハロウィンと同じ4項目） ===== */
+function track(name, params){
+  const p = Object.assign({ event_id:EVENT_ID }, params||{});
+  try{ if(window.gtag) window.gtag('event', name, p); }catch(e){}
+  try{ console.log('[track]', name, p); }catch(e){}
+}
+
+/* ===== 端末内の記録（localStorage とクッキーの両方に保存し、読むときは合わせる） ===== */
+const KEY = 'osechi-'+EVENT_ID;
+function blank(){ return { found:[], asked:false, mochi:null, onsen:null }; }
+function parse(s){ try{ const o = JSON.parse(s); return o && Array.isArray(o.found) ? o : null; }catch(e){ return null; } }
+function readCookie(){
+  const m = document.cookie.match(new RegExp('(?:^|; )'+KEY+'=([^;]*)'));
+  return m ? parse(decodeURIComponent(m[1])) : null;
+}
+function load(){
+  let a = null; try{ a = parse(localStorage.getItem(KEY)); }catch(e){}
+  const b = readCookie();
+  const s = blank();
+  [a,b].forEach(o=>{ if(!o) return;
+    o.found.forEach(id=>{ if(CHARAS.some(c=>c.id===id) && !s.found.includes(id)) s.found.push(id); });
+    s.asked = s.asked || !!o.asked;
+    s.mochi = s.mochi || o.mochi || null;
+    s.onsen = s.onsen || o.onsen || null;
+  });
+  return s;
+}
+function save(s){
+  const j = JSON.stringify(s);
+  try{ localStorage.setItem(KEY, j); }catch(e){}
+  try{ document.cookie = KEY+'='+encodeURIComponent(j)+'; max-age='+(60*60*24*60)+'; path=/; SameSite=Lax'+(location.protocol==='https:'?'; Secure':''); }catch(e){}
+}
+
+/* ===== 画面 ===== */
+const $ = id => document.getElementById(id);
+function charaFromHash(){
+  const h = (location.hash||'').replace('#','').trim().toLowerCase();
+  return CHARAS.find(c=>c.code===h) || null;
+}
+function stamp(t){ const d = new Date(t); return (d.getMonth()+1)+'/'+d.getDate()+' '+d.getHours()+':'+String(d.getMinutes()).padStart(2,'0'); }
+
+function render(state, justFound){
+  const n = state.found.length;
+
+  // 重箱
+  $('slots').innerHTML = CHARAS.map(c=>{
+    const f = state.found.includes(c.id);
+    const st = `left:${c.pos.l}%;top:${c.pos.t}%;width:${c.pos.w}%`;
+    return `<div class="slot${f?'':' hide'}${justFound===c.id?' now':''}" style="${st}">
+      <img src="${c.img}" alt="${f?c.name:'まだ みつかっていない なかまの かげ'}">${f?'':'<span class="q" aria-hidden="true">？</span>'}</div>`;
+  }).join('');
+
+  // ふきだし
+  const b = $('bubble');
+  b.classList.toggle('done', n===5);
+  b.innerHTML = n===0 ? 'みんなで おせちを つくろう！<br>やかたの なかの QRコードを さがしてね。'
+              : n===5 ? 'おせちが できたね！<br>みんな ありがとう！'
+              : n<3 ? `あと ${3-n}にん みつけたら<br>おもちが もらえるよ！`
+              : state.mochi ? `あと ${5-n}にん みつけたら<br>おんせんけんも ゲットできるよ！`
+              : `${n}にん みつけたから おもちが もらえるよ！<br>あと ${5-n}にん みつけたら おんせんけんも ゲットできるよ！`;
+
+  // 数と顔
+  $('count').innerHTML = `みつけた なかま <b>${n}</b> / 5`;
+  $('faces').innerHTML = CHARAS.map(c=>{
+    const f = state.found.includes(c.id);
+    return `<div class="face ${f?'got':'hide'}"><img src="${c.img}" alt=""><span>${f?c.name:'？'}</span></div>`;
+  }).join('');
+
+  // 景品
+  tier($('tier3'), 3, 'おもち', n, state.mochi);
+  tier($('tier5'), 5, 'おんせんに 500えんで はいれる けん', n, state.onsen);
+  $('openStaff').hidden = !due(state).length;
+
+  // ヒント
+  const rest = CHARAS.filter(c=>!state.found.includes(c.id));
+  $('hints').hidden = n===0 || rest.length===0;
+  $('hintList').innerHTML = rest.map(c=>`<li><img src="${c.img}" alt=""><span class="jp">${c.hint}</span></li>`).join('');
+}
+function tier(el, need, label, n, used){
+  el.className = 'tier' + (used ? ' used' : n>=need ? ' ready' : '');
+  const note = used ? `ひきかえ ずみ（${stamp(used)}）` : n>=need ? 'ひきかえ できるよ！' : `あと ${need-n}にん`;
+  el.innerHTML = `<div class="n">${need}にん</div><div class="t"><b class="jp">${label}</b><small>${note}</small></div>`;
+}
+function due(state){
+  const n = state.found.length, d = [];
+  if(n>=3 && !state.mochi) d.push('mochi');
+  if(n>=5 && !state.onsen) d.push('onsen');
+  return d;
+}
+
+function play(chara){
+  const state = load();
+  let justFound = null;
+  $('foundMsg').hidden = true;
+
+  if(chara){
+    if(state.found.includes(chara.id)){
+      $('who').textContent = `${chara.name}とは もう あったね`;
+      $('luck').innerHTML = 'ほかの なかまを さがしてみてね。';
+      track('osechi_rescan', { chara_id:chara.id, found_count:state.found.length });
+    } else {
+      state.found.push(chara.id); save(state); justFound = chara.id;
+      $('who').textContent = `${chara.name}を みつけた！`;
+      $('luck').innerHTML = chara.luck;
+      track('osechi_found', { chara_id:chara.id, found_count:state.found.length, place:chara.place });
+      if(state.found.length===5) track('osechi_complete', {});
+    }
+    $('foundMsg').hidden = false;
+  }
+
+  render(state, justFound);
+
+  if(justFound && state.found.length===5){
+    setTimeout(()=>{ $('donePop').hidden = false; $('doneClose').focus(); }, 900);
+  }
+  if(chara && !state.asked) buildAsk(chara.id);
+}
+
+/* アンケート（1回だけ） */
+function buildAsk(id){
+  $('ask').hidden = false;
+  $('chips').innerHTML = SOURCES.map((s,i)=>`<button type="button" data-i="${i}">${s}</button>`).join('');
+  $('chips').querySelectorAll('button').forEach(btn=>btn.addEventListener('click',()=>{
+    const st = load(); st.asked = true; save(st);
+    track('osechi_source', { chara_id:id, source:SOURCES[+btn.dataset.i] });
+    $('ask').innerHTML = '<p class="thanks">おしえてくれて、ありがとう。</p>';
+  }));
+}
+
+/* スタッフ確認 */
+function pinHash(s){ let h = 0x811c9dc5; for(const b of new TextEncoder().encode('osechi2027:'+s)){ h ^= b; h = Math.imul(h, 0x01000193)>>>0; } return h.toString(16).padStart(8,'0'); }
+function openStaff(){
+  const d = due(load());
+  if(!d.length) return;
+  $('hand').innerHTML = d.map(k=> k==='mochi' ? 'おもち 1こ' : '温泉500円券 1まい').join('<br>');
+  $('pin').value = ''; $('pinErr').textContent = '';
+  $('staffPop').hidden = false; $('pin').focus();
+}
+function closeStaff(){ $('staffPop').hidden = true; $('openStaff').focus(); }
+function confirmStaff(){
+  const v = $('pin').value.trim();
+  if(pinHash(v)!==PIN_HASH){ $('pinErr').textContent = '番号がちがいます'; $('pin').select(); return; }
+  const st = load(), now = Date.now();
+  due(st).forEach(k=>{ st[k] = now; });
+  save(st);
+  $('staffPop').hidden = true;
+  render(st, null);
+  $('prizeTitle').scrollIntoView({ behavior:'smooth', block:'start' });
+}
+$('openStaff').addEventListener('click', openStaff);
+$('staffCancel').addEventListener('click', closeStaff);
+$('staffOk').addEventListener('click', confirmStaff);
+$('pin').addEventListener('keydown', e=>{ if(e.key==='Enter') confirmStaff(); });
+$('doneClose').addEventListener('click', ()=>{ $('donePop').hidden = true; });
+[$('donePop'),$('staffPop')].forEach(p=>p.addEventListener('keydown', e=>{ if(e.key==='Escape') p.hidden = true; }));
+
+/* ===== 起動 ===== */
+if(DEMO){
+  document.querySelectorAll('[data-demo]').forEach(b=>b.addEventListener('click',()=>{
+    const c = CHARAS.find(x=>x.id===b.dataset.demo); location.hash = c.code;
+  }));
+  $('demoReset').addEventListener('click',()=>{
+    try{ localStorage.removeItem(KEY); }catch(e){}
+    document.cookie = KEY+'=; max-age=0; path=/';
+    history.replaceState(null,'',location.pathname); location.reload();
+  });
+} else {
+  $('demo').hidden = true;
+}
+addEventListener('hashchange', ()=>play(charaFromHash()));
+play(charaFromHash());
+</script>
+</body>
+</html>
