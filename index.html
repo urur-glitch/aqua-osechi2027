@@ -303,7 +303,7 @@ function render(state, justFound){
   // ふきだし
   const b = $('bubble');
   b.classList.toggle('done', n===5);
-  b.innerHTML = n===0 ? 'みんなで おせちを つくろう！<br>アクアイグニスの なかに かくれた QRコードを さがしてね。'
+  b.innerHTML = n===0 ? 'みんなで おせちを つくろう！<br>あちこちに かくれた QRコードを さがしてね。'
               : n===5 ? 'おせちが できたね！<br>みんな ありがとう！'
               : n<3 ? `あと ${3-n}にん みつけたら<br>おもちが もらえるよ！`
               : state.mochi ? `あと ${5-n}にん みつけたら<br>おんせんけんも ゲットできるよ！`
