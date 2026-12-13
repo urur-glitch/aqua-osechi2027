@@ -128,6 +128,22 @@ h1 span{display:inline-block}
 .err{color:#a11d1d;font-weight:700;min-height:1.7em}
 .stamp{font-size:15px;color:var(--ink-2)}
 
+/* おせちナンバー */
+.myno{background:#fff;border:2px solid var(--gold);border-radius:18px;padding:10px 14px;text-align:center;display:flex;flex-direction:column;gap:2px}
+.myno .lbl{font-size:13px;color:var(--ink-2);letter-spacing:.1em}
+.myno b{font-family:var(--display);font-weight:500;font-size:26px;color:var(--red-deep);letter-spacing:.08em}
+.myno small{font-size:12px;color:var(--ink-2)}
+.net{font-size:13px;color:#a11d1d;text-align:center;margin:0}
+.items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.items button{font:inherit;font-weight:700;font-size:16px;min-height:48px;border-radius:14px;border:2px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.items button[aria-pressed="true"]{border-color:var(--red);background:var(--red-soft);color:var(--red-deep)}
+.items button:focus-visible{outline:3px solid var(--gold)}
+.digits{display:flex;gap:8px;align-items:stretch}
+.digits .pin{flex:1}
+.digits .btn{flex:none;font-size:15px;min-height:56px;padding:6px 14px}
+.linkbtn{font:inherit;font-size:15px;background:none;border:0;color:var(--red);text-decoration:underline;cursor:pointer;padding:8px;min-height:44px}
+.step{font-size:15px;font-weight:700;text-align:left;margin:0}
+
 /* 試作用バー（本番では出ない） */
 .demo{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(74,58,46,.94);color:#fff;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;gap:6px;justify-content:center;font-size:12px}
 .demo button{font:inherit;color:var(--ink);background:#fff;border:0;border-radius:8px;padding:6px 10px;cursor:pointer}
@@ -142,6 +158,13 @@ h1 span{display:inline-block}
     <h1 class="jp"><span>おせちの具材をさがせ！</span><span>〜お正月 QRさがし〜</span></h1>
     <div class="dates">2027年 1月2日（土）・3日（日）</div>
   </header>
+
+  <section class="myno" id="myNo" hidden>
+    <span class="lbl">あなたの おせちナンバー</span>
+    <b id="myNoText"></b>
+    <small class="jp">わすれないように スクリーンショットを とっておいてね</small>
+  </section>
+  <p class="net" id="net" hidden role="status"></p>
 
   <section class="scene" aria-label="じゅうばこ">
     <div class="guide">
@@ -179,11 +202,12 @@ h1 span{display:inline-block}
   </section>
 
   <section class="ask" id="ask" hidden>
-    <p class="q">ひとつだけ おしえてね。<br>この ラリーのこと、なにで しった？</p>
+    <p class="q">ひとつだけ おしえてね。<br>この QRさがしの こと、なにで しった？</p>
     <div class="chips" id="chips"></div>
   </section>
 
-  <div class="foot">さんかは 2日間で 1人 1かい です。<br>QRコードは おなじ スマホ・おなじ ブラウザで よみとってね。</div>
+  <div class="foot">さんかは 2日間で 1人 1かい です。<br>がめんが きえても、おせちナンバーを いれれば つづきから できるよ。</div>
+  <button type="button" class="linkbtn" id="openRestore" hidden>おせちナンバーを いれて つづきから</button>
   <div class="foot" style="font-size:10px;opacity:.75">このページはアクセス解析（Google アナリティクス）を使用しています。</div>
 </main>
 
@@ -194,6 +218,25 @@ h1 span{display:inline-block}
     <h2 id="doneTitle" class="jp">おせちが できたね！<br>みんな ありがとう！</h2>
     <p class="jp">rebornハウスで<br>プレゼントを うけとってね。</p>
     <button type="button" class="btn" id="doneClose">とじる</button>
+  </div>
+</div>
+
+<!-- おせちナンバー（きめる・つづきから） -->
+<div class="pop" id="regPop" hidden role="dialog" aria-modal="true" aria-labelledby="regTitle">
+  <div class="pop-card">
+    <h2 id="regTitle" class="jp"></h2>
+    <p class="jp" id="regLead" style="font-size:15px"></p>
+    <p class="step">① すきな ものを えらんでね</p>
+    <div class="items" id="items"></div>
+    <p class="step"><label for="regDigits">② すうじを 4つ いれてね</label></p>
+    <div class="digits">
+      <input class="pin" id="regDigits" type="tel" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off">
+      <button type="button" class="btn sub" id="regRandom">おまかせ</button>
+    </div>
+    <div class="err" id="regErr" role="alert"></div>
+    <button type="button" class="btn" id="regOk"></button>
+    <button type="button" class="linkbtn" id="regSwitch"></button>
+    <button type="button" class="linkbtn" id="regClose" style="color:var(--ink-2)">とじる</button>
   </div>
 </div>
 
@@ -255,9 +298,13 @@ function track(name, params){
   try{ console.log('[track]', name, p); }catch(e){}
 }
 
-/* ===== 端末内の記録（localStorage とクッキーの両方に保存し、読むときは合わせる） ===== */
+/* ===== スプレッドシート（Google Apps Script）の公開URL。空のときは、これまでどおりスマホの中だけで動く ===== */
+const API_URL = '';
+const ITEMS = ['かがみもち','はごいた','こま','たこ','ししまい','だるま','かどまつ','おとしだま'];
+
+/* ===== スマホの中の記録（localStorage とクッキーに同じものを保存） ===== */
 const KEY = 'osechi-'+EVENT_ID;
-function blank(){ return { found:[], asked:false, mochi:null, onsen:null }; }
+function blank(){ return { no:null, found:[], pending:[], asked:false, mochi:null, onsen:null }; }
 function parse(s){ try{ const o = JSON.parse(s); return o && Array.isArray(o.found) ? o : null; }catch(e){ return null; } }
 function readCookie(){
   const m = document.cookie.match(new RegExp('(?:^|; )'+KEY+'=([^;]*)'));
@@ -265,20 +312,54 @@ function readCookie(){
 }
 function load(){
   let a = null; try{ a = parse(localStorage.getItem(KEY)); }catch(e){}
-  const b = readCookie();
-  const s = blank();
-  [a,b].forEach(o=>{ if(!o) return;
-    o.found.forEach(id=>{ if(CHARAS.some(c=>c.id===id) && !s.found.includes(id)) s.found.push(id); });
-    s.asked = s.asked || !!o.asked;
-    s.mochi = s.mochi || o.mochi || null;
-    s.onsen = s.onsen || o.onsen || null;
-  });
+  const s = Object.assign(blank(), a || readCookie() || {});
+  s.found = s.found.filter(id=>CHARAS.some(c=>c.id===id));
+  if(!Array.isArray(s.pending)) s.pending = [];
   return s;
 }
 function save(s){
   const j = JSON.stringify(s);
   try{ localStorage.setItem(KEY, j); }catch(e){}
   try{ document.cookie = KEY+'='+encodeURIComponent(j)+'; max-age='+(60*60*24*60)+'; path=/; SameSite=Lax'+(location.protocol==='https:'?'; Secure':''); }catch(e){}
+}
+
+/* ===== スプレッドシートとの通信 ===== */
+async function api(action, data){
+  const ctl = new AbortController();
+  const t = setTimeout(()=>ctl.abort(), 20000);
+  try{
+    const r = await fetch(API_URL, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body: JSON.stringify(Object.assign({ action }, data)), signal: ctl.signal, redirect:'follow' });
+    return await r.json();
+  } finally { clearTimeout(t); }
+}
+function fromServer(st, sv){ st.no = sv.no; st.found = sv.found.slice(); st.mochi = sv.mochi; st.onsen = sv.onsen; return st; }
+function fmtNo(no){ return String(no||'').replace('-', ' '); }
+function netMsg(text){ $('net').textContent = text || ''; $('net').hidden = !text; }
+/* 送れていない「みつけた」を送ってから、スプレッドシートの内容にそろえる（スタッフの直しもここで反映） */
+async function sync(){
+  if(!API_URL) return true;
+  let st = load();
+  if(!st.no) return true;
+  try{
+    let res = null;
+    for(const id of st.pending.slice()){
+      res = await api('found', { no:st.no, chara:id });
+      if(!res.ok) break;
+      st = load(); st.pending = st.pending.filter(x=>x!==id); save(st);
+    }
+    if(!res || !res.ok) res = await api('state', { no:st.no });
+    if(!res.ok){ netMsg(res.error==='not_found' ? 'おせちナンバーが みつからないよ。スタッフに きいてね。' : 'きろくが うまく いかなかったよ。'); return false; }
+    st = load();
+    const keep = st.pending;
+    fromServer(st, res.state);
+    keep.forEach(id=>{ if(!st.found.includes(id)) st.found.push(id); });
+    save(st); render(st, null); netMsg('');
+    return st.pending.length===0;
+  }catch(e){
+    netMsg('つうしんが うまく いかなかったよ。でんぱの よい ところで ページを よみこみなおしてね。');
+    return false;
+  }
 }
 
 /* ===== 画面 ===== */
@@ -291,6 +372,11 @@ function stamp(t){ const d = new Date(t); return (d.getMonth()+1)+'/'+d.getDate(
 
 function render(state, justFound){
   const n = state.found.length;
+
+  // おせちナンバー
+  $('myNo').hidden = !state.no;
+  $('myNoText').textContent = fmtNo(state.no);
+  $('openRestore').hidden = !API_URL;
 
   // 重箱
   $('slots').innerHTML = CHARAS.map(c=>{
@@ -343,13 +429,18 @@ function play(chara){
   let justFound = null;
   $('foundMsg').hidden = true;
 
+  // はじめての人は、先におせちナンバーを決めてもらう（決めたら続きをする）
+  if(API_URL && !state.no && chara){ render(state, null); openReg('new', chara); return; }
+
   if(chara){
     if(state.found.includes(chara.id)){
       $('who').textContent = `${chara.name}とは もう あったね`;
       $('luck').innerHTML = 'ほかの なかまを さがしてみてね。';
       track('osechi_rescan', { chara_id:chara.id, found_count:state.found.length });
     } else {
-      state.found.push(chara.id); save(state); justFound = chara.id;
+      state.found.push(chara.id);
+      if(API_URL && !state.pending.includes(chara.id)) state.pending.push(chara.id);
+      save(state); justFound = chara.id;
       $('who').textContent = `${chara.name}を みつけた！`;
       $('luck').innerHTML = chara.luck;
       track('osechi_found', { chara_id:chara.id, found_count:state.found.length, place:chara.place });
@@ -364,7 +455,63 @@ function play(chara){
     setTimeout(()=>{ $('donePop').hidden = false; $('doneClose').focus(); }, 900);
   }
   if(chara && !state.asked) buildAsk(chara.id);
+  sync();
 }
+
+/* ===== おせちナンバーを きめる／いれる ===== */
+let regMode = 'new', regChara = null, regItem = null;
+function openReg(mode, chara){
+  regMode = mode; if(chara !== undefined) regChara = chara; regItem = null;
+  const isNew = mode==='new';
+  $('regTitle').textContent = isNew ? 'おせちナンバーを きめよう' : 'おせちナンバーで つづきから';
+  $('regLead').textContent = isNew ? 'がめんが きえても、この ナンバーを いれれば つづきから できるよ。' : 'まえに きめた ナンバーを いれてね。';
+  $('regOk').textContent = isNew ? 'この ナンバーに する' : 'つづきから はじめる';
+  $('regSwitch').textContent = isNew ? 'まえに きめた ナンバーが ある ひとは こちら' : 'はじめての ひとは こちら';
+  $('regRandom').hidden = !isNew;
+  $('regClose').hidden = !load().no && !!regChara;
+  $('regDigits').value = ''; $('regErr').textContent = '';
+  renderItems();
+  $('regPop').hidden = false;
+}
+function renderItems(){
+  $('items').innerHTML = ITEMS.map(it=>`<button type="button" aria-pressed="${it===regItem}" data-it="${it}">${it}</button>`).join('');
+  $('items').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{ regItem = b.dataset.it; renderItems(); }));
+}
+function regErr(t){ $('regErr').textContent = t; }
+async function submitReg(){
+  const d = $('regDigits').value.trim().replace(/[０-９]/g, c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0));
+  if(!regItem) return regErr('① から ひとつ えらんでね');
+  if(!/^[0-9]{4}$/.test(d)) return regErr('すうじを 4つ いれてね');
+  $('regOk').disabled = true; regErr('');
+  $('regErr').textContent = 'おくっているよ…';
+  try{
+    const res = await api(regMode==='new' ? 'register' : 'restore', { no: regItem+'-'+d });
+    if(res.ok){
+      const asked = load().asked;
+      const st = fromServer(blank(), res.state); st.asked = asked; save(st);
+      $('regPop').hidden = true;
+      const c = regChara; regChara = null;
+      play(c);
+    } else {
+      regErr(res.error==='taken' ? 'その ナンバーは もう つかわれているよ。ちがう すうじに してね。'
+           : res.error==='not_found' ? 'その ナンバーは みつからなかったよ。もういちど たしかめてね。'
+           : 'うまく いかなかったよ。もういちど おしてね。');
+    }
+  }catch(e){
+    regErr('つうしんが うまく いかなかったよ。でんぱの よい ところで もういちど おしてね。');
+  }finally{
+    $('regOk').disabled = false;
+  }
+}
+$('regOk').addEventListener('click', submitReg);
+$('regDigits').addEventListener('keydown', e=>{ if(e.key==='Enter') submitReg(); });
+$('regRandom').addEventListener('click', ()=>{
+  if(!regItem){ regItem = ITEMS[Math.floor(Math.random()*ITEMS.length)]; renderItems(); }
+  $('regDigits').value = String(Math.floor(Math.random()*10000)).padStart(4,'0');
+});
+$('regSwitch').addEventListener('click', ()=>openReg(regMode==='new' ? 'restore' : 'new'));
+$('regClose').addEventListener('click', ()=>{ $('regPop').hidden = true; });
+$('openRestore').addEventListener('click', ()=>openReg('restore', null));
 
 /* アンケート（1回だけ） */
 function buildAsk(id){
@@ -382,17 +529,38 @@ function pinHash(s){ let h = 0x811c9dc5; for(const b of new TextEncoder().encode
 function openStaff(){
   const d = due(load());
   if(!d.length) return;
-  $('hand').innerHTML = d.map(k=> k==='mochi' ? 'おもち 1こ' : '温泉500円券 1まい').join('<br>');
+  const no = load().no;
+  $('hand').innerHTML = d.map(k=> k==='mochi' ? 'おもち 1こ' : '温泉500円券 1まい').join('<br>')
+    + (no ? `<div style="font-size:14px;color:var(--ink-2);font-weight:500;margin-top:6px">おせちナンバー：${fmtNo(no)}</div>` : '');
   $('pin').value = ''; $('pinErr').textContent = '';
   $('staffPop').hidden = false; $('pin').focus();
 }
 function closeStaff(){ $('staffPop').hidden = true; $('openStaff').focus(); }
-function confirmStaff(){
+async function confirmStaff(){
   const v = $('pin').value.trim();
-  if(pinHash(v)!==PIN_HASH){ $('pinErr').textContent = '番号がちがいます'; $('pin').select(); return; }
-  const st = load(), now = Date.now();
-  due(st).forEach(k=>{ st[k] = now; });
-  save(st);
+  if(!API_URL || !load().no){
+    if(pinHash(v)!==PIN_HASH){ $('pinErr').textContent = '番号がちがいます'; $('pin').select(); return; }
+    const st = load(), now = Date.now();
+    due(st).forEach(k=>{ st[k] = now; });
+    save(st);
+    return afterRedeem(st);
+  }
+  $('staffOk').disabled = true; $('pinErr').textContent = '送信中…';
+  try{
+    await sync();
+    const res = await api('redeem', { no: load().no, pin: v });
+    if(res.state){ const st = fromServer(load(), res.state); save(st); render(st, null); }
+    if(res.ok) return afterRedeem(load());
+    $('pinErr').textContent = res.error==='bad_pin' ? '番号がちがいます'
+      : res.error==='nothing_due' ? 'このナンバーは、もう引換済みです。'
+      : '記録できませんでした（'+res.error+'）';
+  }catch(e){
+    $('pinErr').textContent = '通信できませんでした。電波のよい場所で、もう一度押してください。';
+  }finally{
+    $('staffOk').disabled = false;
+  }
+}
+function afterRedeem(st){
   $('staffPop').hidden = true;
   render(st, null);
   $('prizeTitle').scrollIntoView({ behavior:'smooth', block:'start' });
@@ -402,7 +570,7 @@ $('staffCancel').addEventListener('click', closeStaff);
 $('staffOk').addEventListener('click', confirmStaff);
 $('pin').addEventListener('keydown', e=>{ if(e.key==='Enter') confirmStaff(); });
 $('doneClose').addEventListener('click', ()=>{ $('donePop').hidden = true; });
-[$('donePop'),$('staffPop')].forEach(p=>p.addEventListener('keydown', e=>{ if(e.key==='Escape') p.hidden = true; }));
+[$('donePop'),$('staffPop'),$('regPop')].forEach(p=>p.addEventListener('keydown', e=>{ if(e.key==='Escape') p.hidden = true; }));
 
 /* ===== 起動 ===== */
 if(DEMO){
