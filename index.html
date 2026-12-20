@@ -10,7 +10,7 @@
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
 gtag('js',new Date());gtag('config','G-2F3G8RGX55');
 </script>
-<title>おせちの具材をさがせ！〜お正月 QRさがし〜｜アクアイグニス仙台</title>
+<title>おせちの具材をさがせ！〜お正月デジタルラリー〜｜アクアイグニス仙台</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kiwi+Maru:wght@500&family=Zen+Maru+Gothic:wght@500;700&display=swap">
@@ -202,7 +202,7 @@ h1 .sub{font-size:.62em;color:#ffe2a3}
 <main>
   <header>
     <div class="eyebrow">AQUAIGNIS SENDAI</div>
-    <h1 class="jp rb"><span>おせちの{具材|ぐざい}をさがせ！</span><br><span class="sub">〜お{正月|しょうがつ} QRさがし〜</span></h1>
+    <h1 class="jp rb"><span>おせちの{具材|ぐざい}をさがせ！</span><br><span class="sub">〜お{正月|しょうがつ}デジタルラリー〜</span></h1>
     <div class="dates">2027.1.2（土）・1.3（日）</div>
   </header>
 
@@ -357,7 +357,7 @@ const DEMO = false;                // 試作ボタンを出すときは true に
 const EVENT_ID = 'osechi2027';
 const PIN_HASH = '3809cd7c';       // スタッフ番号のチェック値（番号そのものはページに書かない）
 /* 文の中の {漢字|よみ} は、ふりがな付きで表示される */
-/* QRコードのURLは  https://（公開URL）/#コード  の形 */
+/* 二次元コードのURLは  https://（公開URL）/#コード  の形 */
 const CHARAS = [
   { id:'ebi',  code:'k7m2', name:'えびじい',           img:'images/ebi.png',  place:'神社',
     desc:'{長|なが}い ひげと まがった こしは<br><b>{長生|ながい}き</b>の しるし。<br>みんな {元気|げんき}で ながいき できますように！',
@@ -520,7 +520,7 @@ function due(state){
   return d;
 }
 
-/* ===== QRを読んだとき ===== */
+/* ===== 二次元コードを読んだとき ===== */
 function play(chara){
   const state = load();
   if(API_URL && !state.no && chara){ render(state, null); openReg('new', chara); return; }
