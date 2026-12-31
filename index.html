@@ -190,6 +190,19 @@ h1 .sub{font-size:.62em;color:#ffe2a3}
 .mee-pop .lead{font-size:17px;line-height:2;font-weight:700}
 .mee-pop .lead em{font-style:normal;color:var(--red)}
 .stack{display:flex;flex-direction:column;gap:8px}
+/* 5人そろったとき：みんながならぶ */
+#donePop .pop-card{background:#fff8ea;border:4px solid var(--gold)}
+.party{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;margin:0 -8px}
+.party img{width:33.33%;aspect-ratio:1;object-fit:contain;display:block;animation:jump .5s ease-out backwards,hop 1.6s ease-in-out infinite}
+.party img:nth-child(n+4){margin-top:-6px}
+.party img:nth-child(1){animation-delay:.15s,1.6s}
+.party img:nth-child(2){animation-delay:.3s,1.8s}
+.party img:nth-child(3){animation-delay:.45s,2s}
+.party img:nth-child(4){animation-delay:.6s,2.2s}
+.party img:nth-child(5){animation-delay:.9s,2.4s}
+.party img:nth-child(6){animation-delay:.75s,2.6s}
+@keyframes hop{0%,60%,100%{transform:none}30%{transform:translateY(-7px)}}
+@media (max-width:374px),(max-height:620px){#donePop .pop-card{padding:12px 14px;gap:6px}#donePop h2{font-size:20px;line-height:1.5}#donePop .lead{font-size:14px;line-height:1.9}#donePop .party img{width:27%}}
 
 /* 試作用バー（本番では出ない） */
 .demo{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(74,58,46,.94);color:#fff;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;gap:6px;justify-content:center;font-size:12px}
@@ -275,9 +288,16 @@ h1 .sub{font-size:.62em;color:#ffe2a3}
 <!-- 5人そろった -->
 <div class="pop mee-pop" id="donePop" hidden role="dialog" aria-modal="true" aria-labelledby="doneTitle">
   <div class="pop-card">
-    <img class="mee" src="images/mee.png" alt="ひつじのめえちゃん">
-    <h2 id="doneTitle" class="jp rb">おせち かんせい！<br>みんな ありがとう！</h2>
-    <p class="lead jp rb"><em>{温泉券|おんせんけん}</em>も ゲット！<br>rebornハウスで こうかん してね<br><span style="font-size:14px">こうかんの {時間|じかん}　10:00〜15:00</span></p>
+    <div class="party">
+      <img src="images/ebi.png" alt="えびじい">
+      <img src="images/kama.png" alt="かまぼこねえさん">
+      <img src="images/kobu.png" alt="こぶまきくん">
+      <img src="images/kuro.png" alt="くろまめちゃん">
+      <img src="images/mee.png" alt="ひつじのめえちゃん">
+      <img src="images/kuri.png" alt="くりきんとんぼうや">
+    </div>
+    <h2 id="doneTitle" class="jp rb">ぜんぶ あつまったよ！<br>ありがとう！</h2>
+    <p class="lead jp rb">おせち かんせい！ <em>{温泉券|おんせんけん}</em>も ゲット！<br>rebornハウスで こうかん してね<br><span style="font-size:14px">こうかんの {時間|じかん}　10:00〜15:00</span></p>
     <div class="stack">
       <button type="button" class="btn rb" data-go="redeem">ひきかえに いく</button>
       <button type="button" class="btn sub rb" data-go="close">とじる</button>
