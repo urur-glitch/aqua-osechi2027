@@ -551,18 +551,19 @@ function due(state){
 }
 
 /* ===== はじまる前（日本時間 1月2日 0:00 まで） =====
-   おせちナンバーがまだない人には「1月2日からだよ」だけを出す。
-   スタッフのテストは、さいしょに ?test=1 を付けて開くと、そのスマホだけ先に遊べる */
+   おせちナンバーがある人にも「1月2日からだよ」だけを出す（記録は消えない）。
+   スタッフのテストは、さいしょに ?test=1 を付けて開くと、そのスマホだけ先に遊べる（?test=0 でもどす） */
 const START = Date.parse('2027-01-02T00:00:00+09:00');
 let testMode = /[?&]test=1(&|$)/.test(location.search);
-try{ if(testMode) localStorage.setItem('osechiTest','1'); else testMode = localStorage.getItem('osechiTest')==='1'; }catch(e){}
+try{ if(/[?&]test=0(&|$)/.test(location.search)) localStorage.removeItem('osechiTest');
+  if(testMode) localStorage.setItem('osechiTest','1'); else testMode = localStorage.getItem('osechiTest')==='1'; }catch(e){}
 function tooEarly(){ return Date.now() < START && !testMode; }
 document.addEventListener('visibilitychange', ()=>{ if(!document.hidden && !$('soonPop').hidden && !tooEarly()) location.reload(); });
 
 /* ===== 二次元コードを読んだとき ===== */
 function play(chara){
   const state = load();
-  if(!state.no && tooEarly()){ render(state, null); openPop('soonPop'); return; }
+  if(tooEarly()){ render(state, null); openPop('soonPop'); return; }
   if(API_URL && !state.no && chara){ render(state, null); openReg('new', chara); return; }
 
   if(chara){
